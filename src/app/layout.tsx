@@ -20,6 +20,19 @@ export const metadata: Metadata = {
   title: "Bee2Bix | B2B Wholesale & Inventory Ordering Platform",
   description:
     "Connect Wholesale Distributors and Retail Shop Owners in one web-based B2B ordering, auto stock deduction, credit limit control, and OTP delivery platform.",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    shortcut: ["/favicon.ico"],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  manifest: "/site.webmanifest",
+  appleWebApp: {
+    title: "Bee2Bix",
+  },
 };
 
 export default function RootLayout({
