@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
-  "https://bee2bix.com";
+  "https://bee2bix.vercel.app";
 
 export const SEO_CONFIG = {
   siteName: "Bee2Bix",
