@@ -1,0 +1,78 @@
+/* Bee2Bix Global Styles */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #142B3B;
+  --color-honey: #F5B942;
+  --color-white: #FFFFFF;
+  --color-light-grey: #EAF0F3;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .bg-hero-mesh {
+    background-color: #ffffff;
+    background-image:
+      radial-gradient(at 12% 18%, rgba(234, 240, 243, 0.95) 0px, transparent 52%),
+      radial-gradient(at 88% 15%, rgba(245, 185, 66, 0.14) 0px, transparent 48%),
+      radial-gradient(at 50% 95%, rgba(234, 240, 243, 0.85) 0px, transparent 55%);
+  }
+
+  .shadow-dashboard {
+    box-shadow:
+      0 20px 50px -15px rgba(20, 43, 59, 0.14),
+      0 6px 18px -6px rgba(20, 43, 59, 0.08);
+  }
+
+  .shadow-card-float {
+    box-shadow:
+      0 14px 32px -10px rgba(20, 43, 59, 0.14),
+      0 2px 8px -2px rgba(20, 43, 59, 0.06);
+  }
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 32s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 34s linear infinite;
+}
