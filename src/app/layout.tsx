@@ -4,22 +4,22 @@ import "./globals.css";
 
 const saira = Saira({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-saira",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const lexend = Lexend({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-lexend",
   display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 export const metadata: Metadata = {
   title: "Bee2Bix | B2B Wholesale & Inventory Ordering Platform",
   description:
-    "Connect Super Admins, Wholesale Distributors, and Retail Shop Owners in one web-based B2B ordering, auto stock deduction, credit limit control, and OTP delivery platform.",
+    "Connect Wholesale Distributors and Retail Shop Owners in one web-based B2B ordering, auto stock deduction, credit limit control, and OTP delivery platform.",
 };
 
 export default function RootLayout({

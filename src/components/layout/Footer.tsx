@@ -130,9 +130,36 @@ export function Footer() {
         </div>
 
         {/* Bottom Copyright Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-light-grey/65 sm:flex-row">
-          <p>© {new Date().getFullYear()} Bee2Bix. All rights reserved.</p>
-          <p>B2B Wholesale &amp; Inventory Ordering Platform</p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-light-grey/70 md:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center md:justify-start">
+            <span>© {new Date().getFullYear()} Bee2Bix. All rights reserved.</span>
+            <span aria-hidden="true" className="text-light-grey/40">
+              •
+            </span>
+            <span>
+              Developed by{" "}
+              <a
+                href="https://pasindu-widushan.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-heading font-semibold tracking-wide text-white transition hover:text-honey"
+              >
+                PASINDU K.W
+              </a>
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link href="#faq" className="transition hover:text-honey">
+              Privacy Policy
+            </Link>
+            <Link href="#faq" className="transition hover:text-honey">
+              Terms of Service
+            </Link>
+            <Link href="#features" className="transition hover:text-honey">
+              Security Overview
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

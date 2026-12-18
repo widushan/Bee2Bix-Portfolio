@@ -56,7 +56,7 @@ export function FeaturesBentoSection() {
             <div className="mt-6 rounded-2xl border border-navy/10 bg-white p-4 shadow-sm">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="font-heading font-bold text-navy">
-                  Apex Hardware Mart — Credit Utilization
+                  Keels Grocery Mart — Credit Utilization
                 </span>
                 <span className="rounded-full bg-honey/30 px-2.5 py-0.5 font-heading text-[10px] font-bold text-navy">
                   Limit Guard Active
