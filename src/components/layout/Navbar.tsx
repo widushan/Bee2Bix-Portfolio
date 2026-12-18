@@ -7,10 +7,12 @@ import { ArrowRight, Menu, X } from "lucide-react";
 import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const navLinks = [
-  { label: "Platform", href: "#hero" },
-  { label: "Workflow", href: "#workflow-bar" },
-  { label: "Capabilities", href: "#capabilities-bar" },
-  { label: "Book Demo", href: "#demo-bar" },
+  { label: "Portals", href: "#portals" },
+  { label: "Workflow", href: "#how-it-works" },
+  { label: "Industries", href: "#industries" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export function Navbar() {

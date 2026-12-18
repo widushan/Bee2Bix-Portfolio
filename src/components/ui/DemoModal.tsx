@@ -85,7 +85,7 @@ export function DemoModal({ isOpen, onClose, source }: DemoModalProps) {
               <p className="mt-2 text-sm leading-relaxed text-navy/75">
                 Thank you, <span className="font-semibold text-navy">{contactName}</span>. Our Bee2Bix
                 onboarding team will reach out shortly to walk{" "}
-                <span className="font-semibold text-navy">{businessName}</span> through all 3 portals.
+                <span className="font-semibold text-navy">{businessName}</span> through both portals.
               </p>
               <button
                 type="button"
@@ -107,7 +107,7 @@ export function DemoModal({ isOpen, onClose, source }: DemoModalProps) {
                 Book a Bee2Bix Live Demo
               </h3>
               <p className="mt-1.5 text-sm text-navy/70">
-                See how Super Admin, Distributor, and Shop Owner portals automate your wholesale workflow.
+                See how our Distributor and Shop Owner portals automate your wholesale ordering, stock, and credit workflow.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-5 space-y-4">
