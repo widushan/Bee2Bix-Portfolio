@@ -2,8 +2,8 @@
 
 import React, { useState } from "react";
 import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const plans = [
   {
@@ -32,7 +32,7 @@ const plans = [
     description:
       "Complete automation for active B2B distributors managing credit accounts & daily lorry routes.",
     featured: true,
-    cta: "Book Growth Demo",
+    cta: "Request Growth Plan",
     features: [
       "Up to 300 approved retail shop accounts",
       "Everything in Starter, plus:",
@@ -65,7 +65,6 @@ const plans = [
 
 export function PricingSection() {
   const [billing, setBilling] = useState<"monthly" | "annual">("monthly");
-  const { openDemoModal } = useDemoModal();
 
   return (
     <section
@@ -219,9 +218,8 @@ export function PricingSection() {
                   </ul>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => openDemoModal(`${plan.name} Plan`)}
+                <Link
+                  href={`/request-platform?plan=${encodeURIComponent(plan.name)}`}
                   className={cn(
                     "mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 font-heading text-sm font-bold transition",
                     plan.featured
@@ -231,7 +229,7 @@ export function PricingSection() {
                 >
                   <span>{plan.cta}</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </Link>
               </div>
             );
           })}

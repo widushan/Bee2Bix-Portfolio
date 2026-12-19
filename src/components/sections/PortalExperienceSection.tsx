@@ -15,14 +15,13 @@ import {
   Truck,
   Upload,
 } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 type PortalKey = "distributor" | "shop-owner";
 
 export function PortalExperienceSection() {
   const [activePortal, setActivePortal] = useState<PortalKey>("distributor");
-  const { openDemoModal } = useDemoModal();
 
   return (
     <section
@@ -125,14 +124,13 @@ export function PortalExperienceSection() {
                   ))}
                 </ul>
 
-                <button
-                  type="button"
-                  onClick={() => openDemoModal("Distributor Portal Tab")}
+                <Link
+                  href="/request-platform"
                   className="mt-7 inline-flex items-center gap-2 rounded-xl bg-navy px-5 py-3 font-heading text-sm font-bold text-white shadow-sm transition hover:bg-navy-light"
                 >
-                  <span>See Distributor Portal Live</span>
+                  <span>Request B2B Platform</span>
                   <ArrowRight className="h-4 w-4 text-honey" />
-                </button>
+                </Link>
               </div>
 
               {/* Right Interactive-Style Distributor Mockup */}
@@ -280,14 +278,13 @@ export function PortalExperienceSection() {
                   ))}
                 </ul>
 
-                <button
-                  type="button"
-                  onClick={() => openDemoModal("Shop Owner Portal Tab")}
+                <Link
+                  href="/request-platform"
                   className="mt-7 inline-flex items-center gap-2 rounded-xl bg-honey px-5 py-3 font-heading text-sm font-bold text-navy shadow-sm transition hover:bg-honey-dark"
                 >
-                  <span>Preview Shop Owner Experience</span>
+                  <span>Request B2B Platform</span>
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </Link>
               </div>
 
               {/* Right Phone-Browser Shop Owner Mockup */}

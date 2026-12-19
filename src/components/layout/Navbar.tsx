@@ -4,27 +4,25 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Menu, X } from "lucide-react";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const navLinks = [
-  { label: "Portals", href: "#portals" },
-  { label: "Workflow", href: "#how-it-works" },
-  { label: "Industries", href: "#industries" },
-  { label: "Features", href: "#features" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Portals", href: "/#portals" },
+  { label: "Workflow", href: "/#how-it-works" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Features", href: "/#features" },
+  { label: "Pricing", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { openDemoModal } = useDemoModal();
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-light-grey bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
-          href="#hero"
+          href="/"
           className="flex shrink-0 items-center gap-2 focus:outline-none"
         >
           <Image
@@ -55,28 +53,26 @@ export function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden shrink-0 items-center gap-3 md:flex">
-          <button
-            type="button"
-            onClick={() => openDemoModal("Header CTA")}
+          <Link
+            href="/request-platform"
             className="inline-flex items-center gap-2 rounded-xl bg-navy px-4 py-2.5 font-heading text-sm font-semibold text-white shadow-sm transition hover:bg-navy-light"
           >
-            <span>Book a Demo</span>
+            <span>Request B2B Platform</span>
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-honey text-navy">
               <ArrowRight className="h-3.5 w-3.5" />
             </span>
-          </button>
+          </Link>
         </div>
 
-        {/* Mobile Actions: Quick Demo + Hamburger */}
+        {/* Mobile Actions: Quick CTA + Hamburger */}
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={() => openDemoModal("Mobile Header")}
+          <Link
+            href="/request-platform"
             className="hidden items-center gap-1.5 rounded-lg bg-navy px-3 py-1.5 font-heading text-xs font-semibold text-white min-[400px]:inline-flex"
           >
-            <span>Book Demo</span>
+            <span>Request Platform</span>
             <ArrowRight className="h-3.5 w-3.5 text-honey" />
-          </button>
+          </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -107,17 +103,14 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openDemoModal("Mobile Menu");
-              }}
+            <Link
+              href="/request-platform"
+              onClick={() => setMobileMenuOpen(false)}
               className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy px-4 py-3 font-heading text-sm font-semibold text-white transition hover:bg-navy-light"
             >
-              <span>Book a Demo</span>
+              <span>Request B2B Platform</span>
               <ArrowRight className="h-4 w-4 text-honey" />
-            </button>
+            </Link>
           </nav>
         </div>
       )}

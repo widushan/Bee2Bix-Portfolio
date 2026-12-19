@@ -1,4 +1,3 @@
-import { DemoModalProvider } from "@/components/providers/DemoModalProvider";
 import { Navbar } from "@/components/layout/Navbar";
 import { HeroSlider } from "@/components/sections/hero/HeroSlider";
 import { WorkflowMarqueeSection } from "@/components/sections/WorkflowMarqueeSection";
@@ -18,8 +17,7 @@ export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   return (
-    <DemoModalProvider>
-      <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-navy">
+    <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-navy">
         {/* Top Navigation */}
         <Navbar />
 
@@ -65,6 +63,5 @@ export default function HomePage() {
         {/* Footer */}
         <Footer />
       </div>
-    </DemoModalProvider>
   );
 }

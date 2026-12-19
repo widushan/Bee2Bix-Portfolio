@@ -1,6 +1,5 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
@@ -10,7 +9,6 @@ import {
   UserCheck,
   Workflow,
 } from "lucide-react";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const workflowSteps = [
   {
@@ -56,8 +54,6 @@ const workflowSteps = [
 ] as const;
 
 export function WorkflowStepsSection() {
-  const { openDemoModal } = useDemoModal();
-
   return (
     <section
       id="how-it-works"
@@ -121,14 +117,13 @@ export function WorkflowStepsSection() {
 
         {/* Bottom CTA */}
         <div className="mt-10 text-center">
-          <button
-            type="button"
-            onClick={() => openDemoModal("5-Step Workflow Section")}
+          <Link
+            href="/request-platform"
             className="inline-flex items-center gap-2.5 rounded-xl bg-navy px-6 py-3.5 font-heading text-sm font-bold text-white shadow-dashboard transition hover:bg-navy-light"
           >
-            <span>Walk Through All 5 Steps Live</span>
+            <span>Request B2B Platform</span>
             <ArrowRight className="h-4 w-4 text-honey" />
-          </button>
+          </Link>
         </div>
       </div>
     </section>

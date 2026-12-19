@@ -1,12 +1,8 @@
-"use client";
-
 import React from "react";
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 export function FinalCtaSection() {
-  const { openDemoModal } = useDemoModal();
-
   return (
     <section
       aria-label="Get started with Bee2Bix"
@@ -40,14 +36,13 @@ export function FinalCtaSection() {
             </p>
 
             <div className="mt-7 flex justify-center">
-              <button
-                type="button"
-                onClick={() => openDemoModal("Final CTA Banner")}
+              <Link
+                href="/request-platform"
                 className="group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-honey px-7 py-4 font-heading text-sm font-extrabold text-navy shadow-lg transition hover:bg-honey-light sm:w-auto sm:text-base"
               >
-                <span>Request Your Free Live Demo</span>
+                <span>Request B2B Platform</span>
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-              </button>
+              </Link>
             </div>
 
             <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-light-grey/80">

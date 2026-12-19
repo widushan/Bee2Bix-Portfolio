@@ -13,7 +13,6 @@ import {
   Truck,
   UserCheck,
 } from "lucide-react";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const processNodes = [
   { icon: UserCheck, title: "Shop Onboarding", sub: "& Credit Limit" },
@@ -31,8 +30,6 @@ const topCategories = [
 ];
 
 export function HeroSlideThree() {
-  const { openDemoModal } = useDemoModal();
-
   return (
     <div className="mx-auto max-w-7xl px-4 pb-6 pt-4 sm:px-6 sm:pb-8 sm:pt-6 lg:px-8 lg:pt-8">
       {/* Top Split Section (Image 9 layout) */}
@@ -68,14 +65,13 @@ export function HeroSlideThree() {
               <span>Explore Workflow</span>
               <ArrowRight className="h-4 w-4 text-honey" />
             </Link>
-            <button
-              type="button"
-              onClick={() => openDemoModal("Hero Slide 3")}
+            <Link
+              href="/request-platform"
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-navy bg-white px-6 py-2.5 font-heading text-sm font-bold text-navy transition hover:bg-light-grey sm:w-auto"
             >
-              <span>Book a Demo</span>
+              <span>Request B2B Platform</span>
               <Calendar className="h-4 w-4 text-honey-dark" />
-            </button>
+            </Link>
           </div>
         </div>
 

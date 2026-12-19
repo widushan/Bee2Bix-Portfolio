@@ -1,28 +1,23 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
-import { useDemoModal } from "@/components/providers/DemoModalProvider";
 
 const platformLinks = [
-  { label: "Why Bee2Bix", href: "#why-bee2bix" },
-  { label: "Web Portals", href: "#portals" },
-  { label: "5-Step Workflow", href: "#how-it-works" },
-  { label: "Core Features", href: "#features" },
+  { label: "Why Bee2Bix", href: "/#why-bee2bix" },
+  { label: "Web Portals", href: "/#portals" },
+  { label: "5-Step Workflow", href: "/#how-it-works" },
+  { label: "Core Features", href: "/#features" },
 ];
 
 const solutionLinks = [
-  { label: "Industries", href: "#industries" },
-  { label: "Web-First Advantage", href: "#web-first" },
-  { label: "Pricing Plans", href: "#pricing" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Web-First Advantage", href: "/#web-first" },
+  { label: "Pricing Plans", href: "/#pricing" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export function Footer() {
-  const { openDemoModal } = useDemoModal();
-
   return (
     <footer className="bg-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
@@ -30,7 +25,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4">
             <Link
-              href="#hero"
+              href="/"
               className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-sm"
             >
               <Image
@@ -103,14 +98,13 @@ export function Footer() {
               Want to see how Bee2Bix fits your wholesale products, credit
               rules, and retail network?
             </p>
-            <button
-              type="button"
-              onClick={() => openDemoModal("Footer CTA")}
+            <Link
+              href="/request-platform"
               className="mt-4 inline-flex items-center gap-2 rounded-xl bg-honey px-5 py-2.5 font-heading text-sm font-bold text-navy transition hover:bg-honey-light"
             >
-              <span>Schedule a Demo</span>
+              <span>Request B2B Platform</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </Link>
 
             <div className="mt-5 space-y-2 text-xs text-light-grey/75">
               <p className="flex items-center gap-2">
@@ -150,13 +144,13 @@ export function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link href="#faq" className="transition hover:text-honey">
+            <Link href="/#faq" className="transition hover:text-honey">
               Privacy Policy
             </Link>
-            <Link href="#faq" className="transition hover:text-honey">
+            <Link href="/#faq" className="transition hover:text-honey">
               Terms of Service
             </Link>
-            <Link href="#features" className="transition hover:text-honey">
+            <Link href="/#features" className="transition hover:text-honey">
               Security Overview
             </Link>
           </div>
