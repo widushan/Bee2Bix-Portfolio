@@ -9,6 +9,9 @@ import {
 } from "@/lib/demo-validation";
 
 const MAX_REQUEST_BYTES = 2 * 1024 * 1024; // Safety guard above 1 MB logo + form text
+const B2B_API_URL = (
+  process.env.B2B_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
 
 export async function POST(request: Request) {
   try {
@@ -79,24 +82,18 @@ export async function POST(request: Request) {
 
     // 5. Validate optional Business Logo (< 1 MB & valid image MIME)
     const rawLogo = formData.get("businessLogo");
-    let logoSummary: { name: string; size: number; type: string } | null = null;
+    let validLogoFile: File | null = null;
 
-    if (rawLogo && typeof rawLogo !== "string") {
-      if (rawLogo.size > 0) {
-        const logoError = validateLogoMetadata({
-          name: rawLogo.name,
-          size: rawLogo.size,
-          type: rawLogo.type,
-        });
-        if (logoError) {
-          fieldErrors.businessLogo = logoError;
-        } else {
-          logoSummary = {
-            name: sanitizeText(rawLogo.name).slice(0, 120) || "business-logo",
-            size: rawLogo.size,
-            type: rawLogo.type,
-          };
-        }
+    if (rawLogo && typeof rawLogo !== "string" && rawLogo.size > 0) {
+      const logoError = validateLogoMetadata({
+        name: rawLogo.name,
+        size: rawLogo.size,
+        type: rawLogo.type,
+      });
+      if (logoError) {
+        fieldErrors.businessLogo = logoError;
+      } else {
+        validLogoFile = rawLogo;
       }
     }
 
@@ -111,34 +108,68 @@ export async function POST(request: Request) {
       );
     }
 
-    // 6. Generate clean onboarding request reference & return summary
-    const referenceId = `B2B-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-    const resolvedIndustry =
-      values.industryType === OTHER_INDUSTRY_OPTION
-        ? values.customIndustry
-        : values.industryType;
-
-    return NextResponse.json(
-      {
-        ok: true,
-        referenceId,
-        message:
-          "Your B2B platform request has been received! Our Bee2Bix onboarding team will review your details and contact you shortly.",
-        summary: {
-          businessName: values.businessName,
-          ownerName: values.ownerName,
-          personalContact: values.personalContact,
-          personalEmail: values.personalEmail,
-          industry: resolvedIndustry,
-          locationAddress: values.locationAddress,
-          businessContact: values.businessContact,
-          businessEmail: values.businessEmail,
-          selectedPlan: selectedPlan || undefined,
-          logo: logoSummary,
-        },
-      },
-      { status: 200 }
+    // 6. Forward validated submission to Bee2Bix Laravel Backend API
+    const outbound = new FormData();
+    outbound.append("businessName", values.businessName);
+    outbound.append("ownerName", values.ownerName);
+    outbound.append("personalContact", values.personalContact);
+    outbound.append("personalEmail", values.personalEmail);
+    outbound.append("industryType", values.industryType);
+    outbound.append(
+      "customIndustry",
+      values.industryType === OTHER_INDUSTRY_OPTION ? values.customIndustry : ""
     );
+    outbound.append("locationAddress", values.locationAddress);
+    outbound.append("businessContact", values.businessContact);
+    outbound.append("businessEmail", values.businessEmail);
+    if (selectedPlan) {
+      outbound.append("selectedPlan", selectedPlan);
+    }
+    if (validLogoFile) {
+      outbound.append(
+        "businessLogo",
+        validLogoFile,
+        sanitizeText(validLogoFile.name).slice(0, 120) || "business-logo"
+      );
+    }
+
+    let backendResponse: Response;
+    try {
+      backendResponse = await fetch(`${B2B_API_URL}/api/onboarding/submissions`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: outbound,
+      });
+    } catch {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            "Unable to reach the Bee2Bix platform server right now. Please make sure the B2B backend is running and try again.",
+          fieldErrors: {} as DemoFieldErrors,
+        },
+        { status: 503 }
+      );
+    }
+
+    const backendData = await backendResponse.json().catch(() => null);
+
+    if (!backendResponse.ok || !backendData?.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          message:
+            backendData?.message ||
+            "Could not save your platform request. Please verify your details and try again.",
+          fieldErrors: (backendData?.fieldErrors ?? {}) as DemoFieldErrors,
+        },
+        { status: backendResponse.status || 400 }
+      );
+    }
+
+    return NextResponse.json(backendData, { status: 200 });
   } catch {
     return NextResponse.json(
       {
