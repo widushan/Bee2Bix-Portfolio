@@ -13,6 +13,7 @@ import {
   Mail,
   MapPin,
   Phone,
+  Sparkles,
   Trash2,
   User,
 } from "lucide-react";
@@ -23,6 +24,8 @@ import {
   INDUSTRY_TYPES,
   MAX_LOGO_SIZE_BYTES,
   OTHER_INDUSTRY_OPTION,
+  PRICING_PLANS,
+  resolvePricingPlan,
   validateDemoFields,
   validateLogoMetadata,
   type DemoFieldErrors,
@@ -57,13 +60,17 @@ const initialValues: DemoFormValues = {
   personalEmail: "",
   industryType: INDUSTRY_TYPES[0],
   customIndustry: "",
+  selectedPlan: "",
   locationAddress: "",
   businessContact: "",
   businessEmail: "",
 };
 
 export function RequestPlatformForm({ initialPlan }: RequestPlatformFormProps) {
-  const [values, setValues] = useState<DemoFormValues>(initialValues);
+  const [values, setValues] = useState<DemoFormValues>(() => ({
+    ...initialValues,
+    selectedPlan: resolvePricingPlan(initialPlan),
+  }));
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [logoPreviewUrl, setLogoPreviewUrl] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -206,8 +213,8 @@ export function RequestPlatformForm({ initialPlan }: RequestPlatformFormProps) {
       formData.append("locationAddress", values.locationAddress.trim());
       formData.append("businessContact", values.businessContact.trim());
       formData.append("businessEmail", values.businessEmail.trim());
-      if (initialPlan) {
-        formData.append("selectedPlan", initialPlan);
+      if (values.selectedPlan) {
+        formData.append("selectedPlan", values.selectedPlan);
       }
       if (logoFile) {
         formData.append("businessLogo", logoFile);
@@ -257,7 +264,10 @@ export function RequestPlatformForm({ initialPlan }: RequestPlatformFormProps) {
 
   const handleReset = () => {
     setSubmittedData(null);
-    setValues(initialValues);
+    setValues({
+      ...initialValues,
+      selectedPlan: resolvePricingPlan(initialPlan),
+    });
     handleRemoveLogo();
     setErrors({});
     setFormBannerError(null);
@@ -390,9 +400,9 @@ export function RequestPlatformForm({ initialPlan }: RequestPlatformFormProps) {
               Fields marked with <span className="font-bold text-red-500">*</span> are required.
             </p>
           </div>
-          {initialPlan && (
+          {values.selectedPlan && (
             <span className="rounded-full bg-honey/30 px-3 py-1 font-heading text-xs font-bold text-navy">
-              Selected: {initialPlan} Plan
+              Selected: {values.selectedPlan} Plan
             </span>
           )}
         </div>
@@ -731,7 +741,43 @@ export function RequestPlatformForm({ initialPlan }: RequestPlatformFormProps) {
             )}
           </div>
 
-          {/* 7. Location Address */}
+          {/* 7. Selected Pricing Plan */}
+          <div>
+            <label
+              htmlFor="field-selectedPlan"
+              className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-navy/80"
+            >
+              <Sparkles className="h-3.5 w-3.5 text-honey-dark" />
+              Selected Pricing Plan
+            </label>
+            <select
+              id="field-selectedPlan"
+              name="selectedPlan"
+              value={values.selectedPlan}
+              onChange={(e) =>
+                handleFieldChange("selectedPlan", e.target.value)
+              }
+              aria-invalid={Boolean(errors.selectedPlan)}
+              className={cn(
+                inputBaseClass,
+                errors.selectedPlan ? inputErrorClass : inputValidClass
+              )}
+            >
+              <option value="">Select a pricing plan (Optional)</option>
+              {PRICING_PLANS.map((plan) => (
+                <option key={plan.value} value={plan.value}>
+                  {plan.label}
+                </option>
+              ))}
+            </select>
+            {errors.selectedPlan && (
+              <p className="mt-1.5 text-xs font-medium text-red-600">
+                {errors.selectedPlan}
+              </p>
+            )}
+          </div>
+
+          {/* 8. Location Address */}
           <div>
             <label
               htmlFor="field-locationAddress"

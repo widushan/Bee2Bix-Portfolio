@@ -63,6 +63,8 @@ export async function POST(request: Request) {
     }
 
     // 3. Extract & normalize all text fields
+    const selectedPlan = sanitizeText(formData.get("selectedPlan"));
+
     const values: DemoFormValues = {
       businessName: sanitizeText(formData.get("businessName")),
       ownerName: sanitizeText(formData.get("ownerName")),
@@ -70,12 +72,11 @@ export async function POST(request: Request) {
       personalEmail: sanitizeText(formData.get("personalEmail")).toLowerCase(),
       industryType: sanitizeText(formData.get("industryType")),
       customIndustry: sanitizeText(formData.get("customIndustry")),
+      selectedPlan,
       locationAddress: sanitizeText(formData.get("locationAddress")),
       businessContact: sanitizeText(formData.get("businessContact")),
       businessEmail: sanitizeText(formData.get("businessEmail")).toLowerCase(),
     };
-
-    const selectedPlan = sanitizeText(formData.get("selectedPlan"));
 
     // 4. Validate text fields
     const fieldErrors: DemoFieldErrors = validateDemoFields(values);

@@ -11,6 +11,32 @@ export const INDUSTRY_TYPES = [
   OTHER_INDUSTRY_OPTION,
 ] as const;
 
+export const PRICING_PLANS = [
+  {
+    value: "Starter",
+    label: "Starter — LKR 9,900 / month (Annual: LKR 7,900/mo)",
+  },
+  {
+    value: "Growth",
+    label: "Growth — LKR 18,900 / month • Most Popular (Annual: LKR 14,900/mo)",
+  },
+  {
+    value: "Enterprise",
+    label: "Enterprise — LKR 34,900 / month (Annual: LKR 27,900/mo)",
+  },
+] as const;
+
+export const PRICING_PLAN_VALUES = PRICING_PLANS.map((plan) => plan.value);
+
+export function resolvePricingPlan(rawPlan?: string): string {
+  if (!rawPlan) return "";
+  const normalized = sanitizeText(rawPlan).toLowerCase();
+  const match = PRICING_PLANS.find(
+    (plan) => plan.value.toLowerCase() === normalized
+  );
+  return match ? match.value : "";
+}
+
 export const MAX_LOGO_SIZE_BYTES = 1024 * 1024; // Strictly under 1 MB (1,048,576 bytes)
 
 export const ALLOWED_LOGO_MIME_TYPES = [
@@ -36,6 +62,7 @@ export interface DemoFormValues {
   personalEmail: string;
   industryType: string;
   customIndustry: string;
+  selectedPlan: string;
   locationAddress: string;
   businessContact: string;
   businessEmail: string;
@@ -163,6 +190,16 @@ export function validateDemoFields(values: DemoFormValues): DemoFieldErrors {
     } else if (customIndustry.length > FIELD_LIMITS.customIndustry.max) {
       errors.customIndustry = `Business type must be ${FIELD_LIMITS.customIndustry.max} characters or fewer.`;
     }
+  }
+
+  const selectedPlan = sanitizeText(values.selectedPlan);
+  if (
+    selectedPlan &&
+    !PRICING_PLAN_VALUES.includes(
+      selectedPlan as (typeof PRICING_PLAN_VALUES)[number]
+    )
+  ) {
+    errors.selectedPlan = "Please select a valid Pricing Plan.";
   }
 
   const locationAddress = sanitizeText(values.locationAddress);
