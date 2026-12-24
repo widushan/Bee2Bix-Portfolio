@@ -8,9 +8,15 @@ import {
   type DemoFormValues,
 } from "@/lib/demo-validation";
 
+export const maxDuration = 60;
+
 const MAX_REQUEST_BYTES = 2 * 1024 * 1024; // Safety guard above 1 MB logo + form text
+const DEFAULT_B2B_API_URL =
+  process.env.NODE_ENV === "production"
+    ? "https://bee2bix.onrender.com"
+    : "http://127.0.0.1:8000";
 const B2B_API_URL = (
-  process.env.B2B_API_URL || "http://127.0.0.1:8000"
+  process.env.B2B_API_URL || DEFAULT_B2B_API_URL
 ).replace(/\/+$/, "");
 
 export async function POST(request: Request) {
@@ -142,13 +148,15 @@ export async function POST(request: Request) {
           Accept: "application/json",
         },
         body: outbound,
+        cache: "no-store",
+        signal: AbortSignal.timeout(55_000),
       });
     } catch {
       return NextResponse.json(
         {
           ok: false,
           message:
-            "Unable to reach the Bee2Bix platform server right now. Please make sure the B2B backend is running and try again.",
+            "Unable to reach the Bee2Bix platform server right now (it may be waking up). Please wait a few seconds and submit again.",
           fieldErrors: {} as DemoFieldErrors,
         },
         { status: 503 }
