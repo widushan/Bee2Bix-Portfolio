@@ -17,7 +17,9 @@ const DEFAULT_B2B_API_URL =
     : "http://127.0.0.1:8000";
 const B2B_API_URL = (
   process.env.B2B_API_URL || DEFAULT_B2B_API_URL
-).replace(/\/+$/, "");
+)
+  .trim()
+  .replace(/\/+$/, "");
 
 export async function POST(request: Request) {
   try {
@@ -116,42 +118,61 @@ export async function POST(request: Request) {
     }
 
     // 6. Forward validated submission to Bee2Bix Laravel Backend API
-    const outbound = new FormData();
-    outbound.append("businessName", values.businessName);
-    outbound.append("ownerName", values.ownerName);
-    outbound.append("personalContact", values.personalContact);
-    outbound.append("personalEmail", values.personalEmail);
-    outbound.append("industryType", values.industryType);
-    outbound.append(
-      "customIndustry",
-      values.industryType === OTHER_INDUSTRY_OPTION ? values.customIndustry : ""
-    );
-    outbound.append("locationAddress", values.locationAddress);
-    outbound.append("businessContact", values.businessContact);
-    outbound.append("businessEmail", values.businessEmail);
-    if (selectedPlan) {
-      outbound.append("selectedPlan", selectedPlan);
-    }
-    if (validLogoFile) {
-      outbound.append(
-        "businessLogo",
-        validLogoFile,
-        sanitizeText(validLogoFile.name).slice(0, 120) || "business-logo"
-      );
-    }
+    const logoBytes = validLogoFile ? await validLogoFile.arrayBuffer() : null;
+    const logoName = validLogoFile
+      ? sanitizeText(validLogoFile.name).slice(0, 120) || "business-logo"
+      : "";
+    const logoType = validLogoFile?.type || "application/octet-stream";
 
-    let backendResponse: Response;
-    try {
-      backendResponse = await fetch(`${B2B_API_URL}/api/onboarding/submissions`, {
+    const buildOutboundFormData = (): FormData => {
+      const outbound = new FormData();
+      outbound.append("businessName", values.businessName);
+      outbound.append("ownerName", values.ownerName);
+      outbound.append("personalContact", values.personalContact);
+      outbound.append("personalEmail", values.personalEmail);
+      outbound.append("industryType", values.industryType);
+      outbound.append(
+        "customIndustry",
+        values.industryType === OTHER_INDUSTRY_OPTION ? values.customIndustry : ""
+      );
+      outbound.append("locationAddress", values.locationAddress);
+      outbound.append("businessContact", values.businessContact);
+      outbound.append("businessEmail", values.businessEmail);
+      if (selectedPlan) {
+        outbound.append("selectedPlan", selectedPlan);
+      }
+      if (logoBytes) {
+        outbound.append(
+          "businessLogo",
+          new Blob([logoBytes], { type: logoType }),
+          logoName
+        );
+      }
+      return outbound;
+    };
+
+    const sendToBackend = async (): Promise<Response> =>
+      fetch(`${B2B_API_URL}/api/onboarding/submissions`, {
         method: "POST",
         headers: {
           Accept: "application/json",
         },
-        body: outbound,
+        body: buildOutboundFormData(),
         cache: "no-store",
         signal: AbortSignal.timeout(55_000),
       });
-    } catch {
+
+    let backendResponse: Response;
+    try {
+      backendResponse = await sendToBackend();
+
+      // Auto-retry once if Render Free Tier returned a cold-start gateway status
+      if ([502, 503, 504].includes(backendResponse.status)) {
+        await new Promise((resolve) => setTimeout(resolve, 3000));
+        backendResponse = await sendToBackend();
+      }
+    } catch (err) {
+      console.error("[request-platform] Backend fetch failed:", err);
       return NextResponse.json(
         {
           ok: false,
@@ -163,15 +184,38 @@ export async function POST(request: Request) {
       );
     }
 
-    const backendData = await backendResponse.json().catch(() => null);
+    const rawText = await backendResponse.text().catch(() => "");
+    let backendData: {
+      ok?: boolean;
+      message?: string;
+      fieldErrors?: DemoFieldErrors;
+      [key: string]: unknown;
+    } | null = null;
+
+    if (rawText) {
+      try {
+        backendData = JSON.parse(rawText);
+      } catch {
+        backendData = null;
+      }
+    }
 
     if (!backendResponse.ok || !backendData?.ok) {
+      console.error("[request-platform] Backend rejected submission:", {
+        status: backendResponse.status,
+        url: `${B2B_API_URL}/api/onboarding/submissions`,
+        bodyPreview: rawText.slice(0, 400),
+      });
+
+      const isGatewayWakeup = [502, 503, 504].includes(backendResponse.status);
+      const fallbackMessage = isGatewayWakeup
+        ? "The Bee2Bix platform server is waking up right now. Please wait 5 seconds and click Submit again."
+        : `Could not save your platform request (HTTP ${backendResponse.status}). Please try again.`;
+
       return NextResponse.json(
         {
           ok: false,
-          message:
-            backendData?.message ||
-            "Could not save your platform request. Please verify your details and try again.",
+          message: backendData?.message || fallbackMessage,
           fieldErrors: (backendData?.fieldErrors ?? {}) as DemoFieldErrors,
         },
         { status: backendResponse.status || 400 }
